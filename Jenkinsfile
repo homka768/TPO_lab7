@@ -92,8 +92,8 @@ pipeline {
 
                     DETECTED_URL=""
                     for i in $(seq 1 30); do
-                        if curl -s -o /dev/null http://localhost:8081; then
-                            DETECTED_URL="http://localhost:8081"
+                        if curl -k -s -o /dev/null https://localhost:8081; then
+                            DETECTED_URL="https://localhost:8081"
                             break
                         fi
                         sleep 2
