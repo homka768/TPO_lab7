@@ -1,0 +1,6 @@
+pytest
+pytest-html
+requests
+urllib3
+selenium
+locust
