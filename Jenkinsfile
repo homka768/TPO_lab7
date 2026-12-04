@@ -30,13 +30,13 @@ pipeline {
                     echo $! > /tmp/qemu.pid
                     echo "QEMU PID: $(cat /tmp/qemu.pid). Ожидание загрузки OpenBMC..."
 
-                    for i in $(seq 1 48); do
-                        STATUS=$(curl -k -u ${OPENBMC_USER}:${OPENBMC_PASSWORD} -s -o /dev/null -w "%{http_code}" https://localhost:8443/redfish/v1/Systems/system || true)
-                        if [ "$STATUS" = "200" ]; then
-                            sleep 15 && echo "OpenBMC успешно загрузился"
+                    for i in $(seq 1 60); do
+                        BODY=$(curl -k -u ${OPENBMC_USER}:${OPENBMC_PASSWORD} -s https://localhost:8443/redfish/v1/Systems/system || true)
+                        if echo "$BODY" | grep -q "PowerState"; then
+                            echo "OpenBMC и D-Bus службы хоста успешно загрузились"
                             exit 0
                         fi
-                        echo "Попытка $i/48: OpenBMC еще загружается (HTTP $STATUS)..."
+                        echo "Попытка $i/60: ожидание инициализации PowerState/D-Bus..."
                         sleep 5
                     done
 
