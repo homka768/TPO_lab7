@@ -26,12 +26,6 @@ pipeline {
                     cp ${QEMU_IMAGE} /tmp/romulus_run.mtd
 
                     setsid qemu-system-arm -M romulus-bmc -m 512 -drive file=/tmp/romulus_run.mtd,if=mtd,format=raw -netdev user,id=net0,hostfwd=tcp::8443-:443,hostfwd=tcp::18080-:80,hostfwd=udp::16230-:623 -net nic,netdev=net0 -nographic </dev/null > reports/qemu_boot.log 2>&1 &
-                        -M romulus-bmc \
-                        -m 512 \
-                        -drive file=/tmp/romulus_run.mtd,if=mtd,format=raw \
-                        -netdev user,id=net0,hostfwd=tcp::8443-:443,hostfwd=tcp::18080-:80,hostfwd=udp::16230-:623 \
-                        -net nic,netdev=net0 \
-                        -nographic </dev/null > reports/qemu_boot.log 2>&1 &
 
                     echo $! > /tmp/qemu.pid
                     echo "QEMU PID: $(cat /tmp/qemu.pid). Ожидание загрузки OpenBMC..."
